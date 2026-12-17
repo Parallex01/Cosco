@@ -1,5 +1,7 @@
 
 import React from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import "./App.css";
 
 import Navbar from "./components/Navbar";
@@ -14,69 +16,67 @@ import ContactPage from "./pages/Contact";
 import ReservationPage from "./pages/Reservation";
 
 export default function App() {
-  const currentPath =
-    window.location.pathname.replace(/\/+$/, "") || "/";
-
-  let currentPage = "home";
-  let page;
-
-  switch (currentPath) {
-    case "/menu":
-      currentPage = "menu";
-      page = (
-        <>
-          <MenuPage />
-          <Footer />
-        </>
-      );
-      break;
-
-    case "/story":
-      currentPage = "story";
-      page = (
-        <>
-          <StoryPage />
-          <Footer />
-        </>
-      );
-      break;
-
-    case "/gallery":
-      currentPage = "gallery";
-      page = (
-        <>
-          <GalleryPage />
-          <Footer />
-        </>
-      );
-      break;
-
-    case "/contact":
-      currentPage = "contact";
-      page = <ContactPage />;
-      break;
-
-    case "/reserve":
-      currentPage = "reserve";
-      page = <ReservationPage />;
-      break;
-
-    default:
-      page = (
-        <>
-          <HomePage />
-          <Footer />
-        </>
-      );
-  }
-
   return (
-    <>
+    <BrowserRouter>
       <CursorEffects />
 
-      <Navbar currentPage={currentPage} />
+      <Navbar />
 
-      {page}
-    </>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <>
+              <HomePage />
+              <Footer />
+            </>
+          }
+        />
+
+        <Route
+          path="/menu"
+          element={
+            <>
+              <MenuPage />
+              <Footer />
+            </>
+          }
+        />
+
+        <Route
+          path="/story"
+          element={
+            <>
+              <StoryPage />
+              <Footer />
+            </>
+          }
+        />
+
+        <Route
+          path="/gallery"
+          element={
+            <>
+              <GalleryPage />
+              <Footer />
+            </>
+          }
+        />
+
+        <Route path="/contact" element={<ContactPage />} />
+
+        <Route path="/reserve" element={<ReservationPage />} />
+
+        <Route
+          path="*"
+          element={
+            <>
+              <HomePage />
+              <Footer />
+            </>
+          }
+        />
+      </Routes>
+    </BrowserRouter>
   );
 }
