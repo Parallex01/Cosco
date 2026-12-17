@@ -1,7 +1,8 @@
 
 import React, { useEffect, useState } from "react";
+import { NavLink } from "react-router-dom";
 
-function Navbar({ currentPage = "home" }) {
+function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -30,11 +31,21 @@ function Navbar({ currentPage = "home" }) {
       </a>
 
       <div className="nav-links">
-        <a href="/" className={currentPage === "home" ? "nav-current" : ""}>Home</a>
-        <a href="/menu" className={currentPage === "menu" ? "nav-current" : ""}>Menu</a>
-        <a href="/story" className={currentPage === "story" ? "nav-current" : ""}>Our Story</a>
-        <a href="/gallery" className={currentPage === "gallery" ? "nav-current" : ""}>Gallery</a>
-        <a href="/contact" className={currentPage === "contact" ? "nav-current" : ""}>Contact</a>
+        <NavLink to="/" end className={({ isActive }) => isActive ? "nav-current" : ""}>
+          Home
+        </NavLink>
+        <NavLink to="/menu" end className={({ isActive }) => isActive ? "nav-current" : ""}>
+          Menu
+        </NavLink>
+        <NavLink to="/story" end className={({ isActive }) => isActive ? "nav-current" : ""}>
+          Our Story
+        </NavLink>
+        <NavLink to="/gallery" end className={({ isActive }) => isActive ? "nav-current" : ""}>
+          Gallery
+        </NavLink>
+        <NavLink to="/contact" end className={({ isActive }) => isActive ? "nav-current" : ""}>
+          Contact
+        </NavLink>
       </div>
 
       <div className="nav-actions">
