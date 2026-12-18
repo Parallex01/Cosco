@@ -1,0 +1,77 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Almendra+SC&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Kaushan+Script&family=Langar&display=swap');
+
+:root {
+  --primary: #260B12;
+  --secondary: #541B2A;
+  --accent: #B99756;
+  --tertiary: #E5D6C4;
+  --ivory: #F7F0E7;
+
+  --background: var(--primary);
+  --surface: var(--secondary);
+  --text-primary: var(--ivory);
+  --text-secondary: var(--tertiary);
+  --button-bg: var(--accent);
+  --button-text: var(--primary);
+  --border: rgba(185, 151, 86, 0.35);
+
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ivory);
+  background: var(--primary);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--primary);
+}
+
+button, a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
